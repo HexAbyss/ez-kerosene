@@ -2,7 +2,7 @@
 
 ## The menu does not open or something is broken
 
-1. Read [Install](README.md#install) again and check that `mods` holds `ViceHook.dll` and `EZKerosene.asi`, and that Kerosene's own files are gone.
+1. Read [Install in detail](README.md#install-in-detail) again and check that `mods` holds `ViceHook.dll` and `EZKerosene.asi`, and that Kerosene's own files are gone.
 2. In the Vodka launcher, look at **Mods** and **Console**. Both should show the mod loaded.
 3. Open `mods\ViceHook.log`. It says whether ViceHook found the game and loaded the plugin.
 4. Press **Insert** in game to reload the menu.
