@@ -8,10 +8,9 @@ if not exist build\dist\EZKerosene.asi (echo build\dist\EZKerosene.asi is missin
 for /f "tokens=3 delims= " %%V in ('findstr /c:"define KEROSENE_VERSION_STRING" src\version.h') do set "VER=%%~V"
 set "STAGE=dist\stage\EZKerosene-%VER%"
 rmdir /s /q dist\stage 2>nul
-mkdir "%STAGE%\mods\EZKerosene" || exit /b 1
+mkdir "%STAGE%\mods" || exit /b 1
 copy /y build\dist\EZKerosene.asi "%STAGE%\mods\" >nul || exit /b 1
 copy /y "%VICEHOOK_DLL%" "%STAGE%\mods\ViceHook.dll" >nul || exit /b 1
-xcopy /e /i /q /y data "%STAGE%\mods\EZKerosene" >nul || exit /b 1
 copy /y INSTALL.txt "%STAGE%\" >nul || exit /b 1
 copy /y LICENSE "%STAGE%\LICENSE-Kerosene.txt" >nul || exit /b 1
 copy /y release\THIRD-PARTY.txt "%STAGE%\" >nul || exit /b 1

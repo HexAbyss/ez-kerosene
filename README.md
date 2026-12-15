@@ -14,15 +14,20 @@ You end up with:
 
 ```
 mods\ViceHook.dll
-mods\EZKerosene.asi
-mods\EZKerosene\        data files (the Mod Shop needs them; the rest has built-in defaults)
+mods\EZKerosene.asi      the menu, with its translations, Mod Shop data and pictures packed inside
 ```
 
 Vodka loads every `.dll` and `.asi` in `mods` by itself and leaves the `.asi` files to `ViceHook.dll`, so there is no `xinput1_4.dll` and no installer. This needs a Vodka version with the native mods folder (0.4.12 or later). Check **Console** in the Vodka launcher if something fails to load.
 
 If Kerosene is installed too, remove its `xinput1_4.dll`, `Kerosene.asi` and `Kerosene` folder first. Two copies fight over the same hook.
 
-To uninstall, delete `ViceHook.dll`, `EZKerosene.asi` and the `EZKerosene` folder from `mods`.
+The menu creates `mods\EZKerosene\` by itself for your settings, bookmarks and saved outfits. A file you put there (an edited translation, a theme) is used instead of the packed one.
+
+To uninstall, delete `ViceHook.dll` and `EZKerosene.asi` from `mods`, and the `EZKerosene` folder too if you want to remove your settings.
+
+## Restarting the menu
+
+Press **Insert** in game to reload the menu. You do not need to restart the game. It reloads every plugin, so use it after changing the language or putting a new file in `mods`. If another program (OptiScaler, for one) also uses Insert, move the reload key in Settings > Hotkeys > Reload Plugins.
 
 ## Keys under Vodka
 
@@ -42,7 +47,7 @@ Every key can be changed in Settings > Hotkeys.
 ## What differs from Kerosene
 
 - Built and packaged for Vodka only. The other emulators' installers, the loader and the updater are gone.
-- Data lives in `mods\EZKerosene` instead of `mods\Kerosene`, so both can be told apart.
+- The data files are packed into the `.asi`, so there is no data folder to copy. Your settings live in `mods\EZKerosene` instead of `mods\Kerosene`, so both can be told apart.
 - The update check is off by default, because it looks at Kerosene's releases.
 - The code for other emulators is still in the source and still works. It is just not packaged or supported here.
 
@@ -56,7 +61,7 @@ set VICEHOOK_DLL=C:\path\to\ViceHook.dll
 package.bat
 ```
 
-`build.bat` makes `build\EZKerosene.asi`. `package.bat` zips it with `ViceHook.dll` and the data folder into `dist\`. This repository only has ViceHook's SDK, so take `ViceHook.dll` from a Kerosene larp release (`mods\ViceHook.dll`). On Linux, `make` builds with clang-cl as upstream does.
+`build.bat` makes `build\dist\EZKerosene.asi` with `data\` packed inside. `package.bat` zips it with `ViceHook.dll` into `dist\`. This repository only has ViceHook's SDK, so take `ViceHook.dll` from a Kerosene larp release (`mods\ViceHook.dll`). On Linux, `make` builds with clang-cl as upstream does.
 
 Folding ViceHook into one file is tracked in [#1](https://github.com/HexAbyss/ez-kerosene/issues/1).
 

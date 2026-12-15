@@ -132,7 +132,7 @@ bool parseColor(std::string v, uint32_t* out) {
 }
 float pngAspect(const std::wstring& path) {
     unsigned char h[24] = {};
-    FILE* f = _wfopen(path.c_str(), L"rb");
+    FILE* f = _wfopen(util::diskPath(path).c_str(), L"rb");
     if (!f) return 0.f;
     fread(h, 1, sizeof(h), f);
     fclose(f);
@@ -1744,8 +1744,8 @@ std::vector<std::string> wrap(const std::string& s, float maxW, float size, size
 
 // ---- textures ----
 int loadTexture(const std::string& rel) {
-    std::wstring w = util::dataDir() + util::toWide(rel);
-    if (util::fileExists(w)) {
+    const std::wstring w = util::diskPath(util::dataDir() + util::toWide(rel));
+    if (!w.empty()) {
         int t = createTexture(util::toUtf8(w).c_str());
         if (t >= 0) return t;
     }
@@ -1757,7 +1757,7 @@ int logoTex() {
     if (g_logo == -2) {
         g_logo = loadTexture("banner.png");
         unsigned char hdr[24] = {};
-        if (FILE* f = _wfopen((util::dataDir() + L"banner.png").c_str(), L"rb")) {
+        if (FILE* f = _wfopen(util::diskPath(util::dataDir() + L"banner.png").c_str(), L"rb")) {
             fread(hdr, 1, sizeof(hdr), f);
             fclose(f);
         }

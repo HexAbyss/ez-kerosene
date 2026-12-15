@@ -96,6 +96,12 @@ if errorlevel 1 (
   rc /nologo /Isrc /fo build\EZKerosene.res src\EZKerosene.rc
   if errorlevel 1 goto fail
   set "RES=build\EZKerosene.res"
+  rem Pack data\ into the .asi as RCDATA named by relative path (src\util.cpp, embedded). themes\ stays out: it is for the user's own files.
+  powershell -NoProfile -Command "$q=[char]34; $r=(Resolve-Path 'data').Path; Get-ChildItem $r -Recurse -File | ForEach-Object { $n=$_.FullName.Substring($r.Length+1); if ($n -notlike 'themes\*') { $q+$n.Replace('\','/')+$q+' RCDATA '+$q+$_.FullName.Replace('\','\\')+$q } } | Set-Content -Encoding ASCII build\data.rc"
+  if errorlevel 1 goto fail
+  rc /nologo /fo build\data.res build\data.rc
+  if errorlevel 1 goto fail
+  set "RES=build\EZKerosene.res build\data.res"
 )
 rem The finished files go to build\dist (what Vodka's mods folder gets). A lab build goes beside it, never into dist.
 set "OUTASI=build\dist\EZKerosene.asi"
@@ -115,11 +121,9 @@ if defined LAB_FLAG (
   echo Built %OUTASI%
 )
 echo.
-rem build\dist is what goes into Vodka's mods folder: the .asi, the data folder and, if VICEHOOK_DLL is set, ViceHook.dll.
+rem build\dist is what goes into Vodka's mods folder: the .asi (data packed inside) and, if VICEHOOK_DLL is set, ViceHook.dll.
 if not defined LAB_FLAG (
   rmdir /s /q build\dist\EZKerosene 2>nul
-  mkdir build\dist\EZKerosene
-  xcopy /e /i /q /y data build\dist\EZKerosene >nul
   if defined VICEHOOK_DLL if exist "%VICEHOOK_DLL%" copy /y "%VICEHOOK_DLL%" build\dist\ViceHook.dll >nul
   echo Files for Vodka's mods folder: build\dist
   if not exist build\dist\ViceHook.dll echo ViceHook.dll is not there: set VICEHOOK_DLL to its path and build again, or copy it in.
