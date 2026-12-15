@@ -94,7 +94,7 @@ bool settingsNow() {
         if (MoveFileExW(files[i].c_str(), (backup + kSettingsFiles[i]).c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_COPY_ALLOWED)) ++moved;
         else util::log("reset: could not move %s aside", util::toUtf8(files[i]).c_str());
     }
-    g_lastBackup = "Kerosene\\backup\\" + util::toUtf8(backup.substr(dir.size() + 7, backup.size() - dir.size() - 8));
+    g_lastBackup = "EZKerosene\\backup\\" + util::toUtf8(backup.substr(dir.size() + 7, backup.size() - dir.size() - 8));
     util::log("reset: settings back to defaults: %d file%s moved to %s (%d not there)%s", moved, moved == 1 ? "" : "s", g_lastBackup.c_str(), missing,
               reloads ? ", reloading Kerosene" : ", this ViceHook can't reload plugins: at the next game start");
     if (moved + missing < int(files.size())) {
@@ -150,14 +150,14 @@ int buildMenu() {
     ui::get(id).remember = false;
     ui::get(id).rebuild = [](ui::Menu& m) {
         m.action("Reset Everything", "Every Kerosene setting back to its default and Jason and Lucia back as they were before "
-                 "Kerosene (their first good restore point). Your old settings go to Kerosene\\backup first; saved outfits, "
+                 "Kerosene (their first good restore point). Your old settings go to EZKerosene\\backup first; saved outfits, "
                  "NPCs, vehicles and places stay. Press twice.", [] {
             if (confirmed(0, "Press Reset Everything again within 5 s: every setting back to its default and your characters back as they were"))
                 characters(true);
         });
         m.action("Reset Settings to Defaults", "Every option, Remembered Options, hotkeys, Key Bindings, the menu's look and "
                  "language, the Training Levels locks and Body Shape back to how Kerosene comes. Effects are switched off, your "
-                 "old settings are moved to Kerosene\\backup, and Kerosene reloads. Press twice.", [] {
+                 "old settings are moved to EZKerosene\\backup, and Kerosene reloads. Press twice.", [] {
             if (!confirmed(1, "Press Reset Settings to Defaults again within 5 s: your current settings are backed up first")) return;
             if (g_busy) return util::toast("%s", i18n::tr("Reset Kerosene is already running").c_str());
             settingsNow();

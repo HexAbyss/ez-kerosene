@@ -1,5 +1,5 @@
 @echo off
-rem Kerosene - build Kerosene.asi with MSVC.
+rem Kerosene - build EZKerosene.asi with MSVC.
 rem
 rem   Double-click this file. That's it.
 rem
@@ -9,7 +9,7 @@ rem else has to be downloaded. To build against a different ViceHook SDK, set VI
 rem folder that contains inc\natives.h (and optionally ViceHook.lib).
 rem
 rem   build.bat lab   a developer build with the lab in it (src\lab.cpp: lab.run commands, screenshots, key presses).
-rem                   Never ship it: release.bat always builds without the lab and refuses a Kerosene.asi that has it.
+rem                   Never ship it: release.bat always builds without the lab and refuses a EZKerosene.asi that has it.
 rem                   build_lab.cmd does the same with a double-click. Only this argument turns it on, never a variable.
 setlocal EnableExtensions
 cd /d "%~dp0"
@@ -83,36 +83,36 @@ if errorlevel 1 (
 set "VHLIBDIR=%~dp0build"
 :have_lib
 
-rem ---- 3. Kerosene.asi -------------------------------------------------------------------------
-rem The version info Windows shows for Kerosene.asi (src\Kerosene.rc, from src\version.h; 0.12.0). rc.exe comes with the
+rem ---- 3. EZKerosene.asi -------------------------------------------------------------------------
+rem The version info Windows shows for EZKerosene.asi (src\EZKerosene.rc, from src\version.h; 0.12.0). rc.exe comes with the
 rem Windows SDK that the C++ workload installs. Without it the build goes on with a warning, and release.bat refuses
 rem the result, so no release ships without its version info.
 set "RES="
 if not exist build mkdir build
 where rc >nul 2>&1
 if errorlevel 1 (
-  echo Warning: rc.exe ^(Windows SDK^) not found: Kerosene.asi is built without its version info.
+  echo Warning: rc.exe ^(Windows SDK^) not found: EZKerosene.asi is built without its version info.
 ) else (
-  rc /nologo /Isrc /fo build\Kerosene.res src\Kerosene.rc
+  rc /nologo /Isrc /fo build\EZKerosene.res src\EZKerosene.rc
   if errorlevel 1 goto fail
-  set "RES=build\Kerosene.res"
+  set "RES=build\EZKerosene.res"
 )
-if defined LAB_FLAG (echo Building Kerosene.asi WITH THE DEVELOPER LAB ^(not for release^)...) else echo Building Kerosene.asi...
-rem /Brepro: the same source always builds the same Kerosene.asi, byte for byte (no time stamps), so a build checked
+if defined LAB_FLAG (echo Building EZKerosene.asi WITH THE DEVELOPER LAB ^(not for release^)...) else echo Building EZKerosene.asi...
+rem /Brepro: the same source always builds the same EZKerosene.asi, byte for byte (no time stamps), so a build checked
 rem (or sent to an antivirus vendor) before a release is the very file the release ships.
-cl /nologo /std:c++17 /O2 /EHsc /MT /LD /utf-8 /W3 /Brepro /D_CRT_SECURE_NO_WARNINGS %LAB_FLAG% /I"%VICEHOOK_SDK%\inc" /Isrc /Fobuild\ src\*.cpp %RES% /link /Brepro /LIBPATH:"%VHLIBDIR%" ViceHook.lib user32.lib gdi32.lib /OUT:build\Kerosene.asi
+cl /nologo /std:c++17 /O2 /EHsc /MT /LD /utf-8 /W3 /Brepro /D_CRT_SECURE_NO_WARNINGS %LAB_FLAG% /I"%VICEHOOK_SDK%\inc" /Isrc /Fobuild\ src\*.cpp %RES% /link /Brepro /LIBPATH:"%VHLIBDIR%" ViceHook.lib user32.lib gdi32.lib /OUT:build\EZKerosene.asi
 if errorlevel 1 goto fail
 
 echo.
 if defined LAB_FLAG (
-  echo Built build\Kerosene.asi with the developer lab ^(mods\Kerosene\lab.run^). Don't share this build:
+  echo Built build\EZKerosene.asi with the developer lab ^(mods\EZKerosene\lab.run^). Don't share this build:
   echo release.bat builds the release without it.
 ) else (
-  echo Built build\Kerosene.asi
+  echo Built build\EZKerosene.asi
 )
 echo.
-echo To play it: copy build\Kerosene.asi, and the contents of data\ as a folder named Kerosene,
-echo into your mods folder next to ViceHook.dll. release.bat makes the ready-to-install zip.
+echo To play it: copy build\EZKerosene.asi, and the contents of data\ as a folder named EZKerosene,
+echo into your mods folder next to ViceHook.dll. package.bat makes the zip.
 goto done
 
 :fail

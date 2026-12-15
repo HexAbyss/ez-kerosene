@@ -1765,7 +1765,7 @@ int logoTex() {
         const float pw = be32(16), ph = be32(20);  // PNG IHDR
         if (pw > 0.f && ph > 0.f) g_logoAspect = pw / ph;
         else g_logo = -1;
-        util::log(g_logo >= 0 ? "banner.png loaded" : "Kerosene\\banner.png not found: drawing the wordmark");
+        util::log(g_logo >= 0 ? "banner.png loaded" : "EZKerosene\\banner.png not found: drawing the wordmark");
     }
     return g_logo;
 }
@@ -1814,7 +1814,7 @@ bool ready() {
         }
     }
     if (glyphs >= 90) g_state = 1;
-    else util::log("Kerosene\\pricedown\\ letters missing: headings use the overlay font");
+    else util::log("EZKerosene\\pricedown\\ letters missing: headings use the overlay font");
     return g_state > 0;
 }
 
@@ -2276,7 +2276,7 @@ const Sprites& sprites() {
     s.cap = load("snowcap");
     s.stripe = load("stripe");
     s.ok = missing == 0;
-    util::log(s.ok ? "xmas: the holiday banner's pictures loaded" : "xmas: %d picture(s) missing from Kerosene\\xmas: plain snow", missing);
+    util::log(s.ok ? "xmas: the holiday banner's pictures loaded" : "xmas: %d picture(s) missing from EZKerosene\\xmas: plain snow", missing);
     return s;
 }
 bool fancy() { return sprites().ok; }

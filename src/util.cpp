@@ -220,7 +220,7 @@ std::wstring moduleDir() {
 std::wstring dataDir() {
     static std::wstring dir;
     if (dir.empty()) {
-        dir = moduleDir() + L"Kerosene\\";
+        dir = moduleDir() + L"EZKerosene\\";
         // Before the Kerosene rename the folder was ViceVI: move it so settings, bookmarks and outfits carry over.
         const std::wstring old = moduleDir() + L"ViceVI";
         if (GetFileAttributesW(dir.c_str()) == INVALID_FILE_ATTRIBUTES && GetFileAttributesW(old.c_str()) != INVALID_FILE_ATTRIBUTES)

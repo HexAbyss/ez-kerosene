@@ -270,7 +270,7 @@ void load() {
     s.textNudge = std::max(-0.3f, std::min(0.3f, ini.getf("text_nudge", s.textNudge)));
     s.experimental = ini.geti("experimental", s.experimental) != 0;
     s.newTags = ini.geti("new_tags", s.newTags) != 0;
-    updates::enabled() = ini.geti("update_check", 1) != 0;
+    updates::enabled() = ini.geti("update_check", 0) != 0;
     ui::setSeenNewList(ini.get("new_seen"));
     for (int i = 0; i < int(ui::Hotkey::Count); ++i) {
         const ui::Hotkey h = ui::Hotkey(i);
@@ -384,13 +384,13 @@ int buildMenu() {
         .real("Menu Width", &s.width, 0.20f, 0.34f, 0.005f, "%.3f", "Width as a fraction of the screen.", persist)
         .list("Accent Color", &s.accent, accents, "Neon accent for the selection bar, sliders and gradients. "
               "Christmas (Limited) adds a holiday banner (falling snow, string lights, holly and icicles) and a "
-              "candy-cane title bar. Custom themes: drop a .ini file in Kerosene\\themes and it's "
+              "candy-cane title bar. Custom themes: drop a .ini file in EZKerosene\\themes and it's "
               "listed here (see themes\\README.txt). A theme file you're editing is re-read as soon as you save it.", persist)
-        .action("Reload Themes", "Re-scan Kerosene\\themes for theme files (also done every time the menu opens).", [] {
+        .action("Reload Themes", "Re-scan EZKerosene\\themes for theme files (also done every time the menu opens).", [] {
             int n = ui::reloadThemes();
             util::notify("%d custom theme%s found", n, i18n::plural(n));
         })
-        .toggle("Show Logo Banner", &s.showLogo, "The Kerosene banner (Kerosene\\banner.png) in the header, or the drawn wordmark.", persist)
+        .toggle("Show Logo Banner", &s.showLogo, "The Kerosene banner (EZKerosene\\banner.png) in the header, or the drawn wordmark.", persist)
         .toggle("Snow", &s.snow, "The banner's snow, twinkling lights and stars on the Christmas "
                                  "theme (falling snow on custom themes with snow=1). Off: nothing moves (the lights "
                                  "stay lit), so the menu is completely still while you aren't moving through it.", persist)
@@ -580,7 +580,7 @@ int buildMenu() {
     }
 
     ui::get(diag).rebuild = [](ui::Menu& m) {
-        m.info("Kerosene", "Plugin version.", [] { return std::string("v" KEROSENE_VERSION_STRING); })
+        m.info("EZ Kerosene", "Plugin version.", [] { return std::string("v" KEROSENE_VERSION_STRING); })
             .info("Game Build", "Kerosene was built and checked against " KEROSENE_GAME_BUILD_STR ".", [] {
                 uint32_t v = getGameVersion();
                 return v == KEROSENE_GAME_BUILD ? std::string(KEROSENE_GAME_BUILD_STR " (OK)") : util::fmt("%u (untested)", v);
@@ -613,7 +613,7 @@ int buildMenu() {
     };
 
     ui::get(about)
-        .info("Kerosene", "A story-mode menu for GTA VI, built on the ViceHook SDK.", [] { return std::string("v" KEROSENE_VERSION_STRING); })
+        .info("EZ Kerosene", "A story-mode menu for GTA VI on Vodka, built on the ViceHook SDK. Based on Kerosene.", [] { return std::string("v" KEROSENE_VERSION_STRING); })
         .info("Target", "", [] { return std::string(KEROSENE_GAME_BUILD_STR); })
         .info("ViceHook", "Script hook, overlay and spawn calls: github.com/0x000NULL/vicehook (MIT).")
         .info("GTA VI NativeDB", "Native names and signatures: ScriptHook VI's NativeDB (CC BY 4.0), github.com/modpapi/scripthook-vi.")

@@ -580,7 +580,7 @@ int buildMenu() {
                  "first good point. Only a whole look is kept: with a head and a body, and not in a character's look.",
                  [] { saveCurrent(); });
         m.info("Good to Know", "Kerosene keeps a restore point for Jason and Lucia by itself: when a session starts and right "
-               "before the first change you make, only when their head and body are there (Kerosene\\restore_point.ini). After a "
+               "before the first change you make, only when their head and body are there (EZKerosene\\restore_point.ini). After a "
                "restore, save the game: the game keeps the look in your save, and a damaged one comes back with every load until "
                "you do.", [] { return std::string(); });
     };

@@ -387,7 +387,7 @@ void buildSavedNpcs() {
                 .right([i] { spawnSavedNpc(i); }, "Spawn")
                 .val([i] { return util::fmt("Slot %d", i); });
         }
-        m.info("Slots Used", "Saved NPCs are kept between game sessions (Kerosene\\saved_npcs.ini).",
+        m.info("Slots Used", "Saved NPCs are kept between game sessions (EZKerosene\\saved_npcs.ini).",
                [used] { return util::fmt("%d / %d", used, wardrobe::savedNpcSlots()); });
         if (wardrobe::savedNpcSlots() < 200)
             m.action("Add More Slots", util::fmt("10 more Saved NPC slots (%d now, up to 200).", wardrobe::savedNpcSlots()),
@@ -477,7 +477,7 @@ void buildSavedLooks() {
                 .right([l] { spawnInLook(l); }, "Spawn")
                 .exp();
         }
-        m.info("Saved", "Starred looks are kept between game sessions (Kerosene\\saved_character_looks.ini).",
+        m.info("Saved", "Starred looks are kept between game sessions (EZKerosene\\saved_character_looks.ini).",
                [] { return util::fmt("%zu / %d", g_savedLooks.size(), kMaxSavedLooks); });
     };
     ui::get(g_lookPage).rebuild = [](ui::Menu& m) {

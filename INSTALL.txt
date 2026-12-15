@@ -1,0 +1,12 @@
+EZ Kerosene: a story-mode menu for GTA VI, for Vodka only. Offline only.
+
+1. Close the game.
+2. Copy the "mods" folder from this zip into the folder with vodka.exe (merge if it exists).
+   You get: mods\ViceHook.dll, mods\EZKerosene.asi, mods\EZKerosene\
+3. Start the game from the Vodka launcher. Press F4 for the menu.
+
+Vodka loads both files by itself. There is no xinput1_4.dll and no installer.
+Have Kerosene installed too? Delete its xinput1_4.dll, Kerosene.asi and Kerosene folder first, or the two fight over the same hook.
+To uninstall: delete ViceHook.dll, EZKerosene.asi and the EZKerosene folder from mods.
+
+Logs: mods\ViceHook.log. Based on Kerosene by ACDevkit (MIT).
