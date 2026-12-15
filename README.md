@@ -1,19 +1,25 @@
 # EZ Kerosene
 
-A story-mode menu for GTA VI (Xbox Series build 1.0.2.1), packaged for [Vodka](https://github.com/skuza-oss/vodka). Offline only.
+An easy-install story-mode menu for GTA VI (Xbox Series build 1.0.2.1) on [Vodka](https://github.com/skuza-oss/vodka). Offline only.
 
-Install it by dropping two files into Vodka's `mods` folder. No installer, no command prompt, no long steps.
+Two files, one folder, one key. No installer, no command prompt, no long steps.
+
+## Quick install
+
+1. Download `ViceHook.dll` and `EZKerosene.asi` from the [latest release](https://github.com/HexAbyss/ez-kerosene/releases/latest).
+2. Put both in Vodka's `mods` folder. In the Vodka launcher, **Mods > Open folder** opens it.
+3. Start the game and press **F4**.
+
+That is the whole install. Changed something later? Press **Insert** in game to reload the menu. You do not have to restart the game.
 
 > **Tested on Vodka only.** This version was built and tried with Vodka. It has not been tested with VIctory, foxhound, darner, larp, Nerr, MiniXS, Ocean Drive or bandaid, and this fork is not meant for them. If you play on one of those, use the original [Kerosene](https://github.com/ACDevkit/Kerosene).
 
-> **Changed something and want the menu to reload?** Press **Insert** in game. You do not have to restart the game.
-
 ## Contents
 
+- [Install in detail](#install-in-detail)
+- [Reloading the menu](#reloading-the-menu)
 - [About this fork](#about-this-fork)
 - [Disclaimer](#disclaimer)
-- [Install](#install)
-- [Reloading the menu](#reloading-the-menu)
 - [Controls](#controls)
 - [Languages](#languages)
 - [What differs from Kerosene](#what-differs-from-kerosene)
@@ -24,24 +30,10 @@ Install it by dropping two files into Vodka's `mods` folder. No installer, no co
 - [Documentation](#documentation)
 - [Credits and licence](#credits-and-licence)
 
-## About this fork
-
-EZ Kerosene is a fork of [Kerosene](https://github.com/ACDevkit/Kerosene) by ACDevkit and its contributors. The menu itself is Kerosene's work. This fork exists for one reason: a cleaner install. Vodka already loads `.dll` and `.asi` files from its own `mods` folder, so the menu can be two files, with the translations, Mod Shop data and pictures packed inside the `.asi`.
-
-It is for people who want that simplicity: copy two files, start the game, press F4. If you want the full original, with installers for every emulator, the updater and the original community, Kerosene is the right place. Bugs in menu features probably belong there too (see [Reporting a bug](#reporting-a-bug)).
-
-## Disclaimer
-
-- Tested on Vodka only. Anything else is unsupported here.
-- Offline use only. It never touches online play.
-- A mod runs code inside the game process, like any other mod. Only install files you trust, and keep your saves backed up.
-- This is an alpha. Expect rough edges, and read [docs/KNOWN-LIMITS.md](docs/KNOWN-LIMITS.md).
-- Not affiliated with Rockstar Games, Take-Two Interactive, the Vodka authors or the Kerosene authors. GTA VI is a trademark of Take-Two Interactive. This repository contains no game files.
-
-## Install
+## Install in detail
 
 1. Close the game.
-2. Copy `ViceHook.dll` and `EZKerosene.asi` into the `mods` folder next to `vodka.exe`. In the Vodka launcher, **Mods > Open folder** opens it.
+2. Get `ViceHook.dll` and `EZKerosene.asi` from the [latest release](https://github.com/HexAbyss/ez-kerosene/releases/latest) (or build them, see [Build](#build)) and copy both into the `mods` folder next to `vodka.exe`. In the Vodka launcher, **Mods > Open folder** opens it.
 3. Start the game from the Vodka launcher and press **F4**.
 
 ```
@@ -62,6 +54,20 @@ To uninstall, delete `ViceHook.dll` and `EZKerosene.asi` from `mods`, and the `E
 Press **Insert** in game. The menu reloads and the game keeps running. Use it after changing the language or after putting a new file in `mods`.
 
 Insert is ViceHook's reload key, so it reloads every plugin. If another program (OptiScaler, for one) also uses Insert, move the reload key in **Settings > Hotkeys > Reload Plugins**.
+
+## About this fork
+
+EZ Kerosene is a fork of [Kerosene](https://github.com/ACDevkit/Kerosene) by ACDevkit and its contributors. The menu itself is Kerosene's work. This fork exists for one reason: a cleaner install. Vodka already loads `.dll` and `.asi` files from its own `mods` folder, so the menu can be two files, with the translations, Mod Shop data and pictures packed inside the `.asi`.
+
+It is for people who want that simplicity: copy two files, start the game, press F4. If you want the full original, with installers for every emulator, the updater and the original community, Kerosene is the right place. Bugs in menu features probably belong there too (see [Reporting a bug](#reporting-a-bug)).
+
+## Disclaimer
+
+- Tested on Vodka only. Anything else is unsupported here.
+- Offline use only. It never touches online play.
+- A mod runs code inside the game process, like any other mod. Only install files you trust, and keep your saves backed up.
+- This is an alpha. Expect rough edges, and read [docs/KNOWN-LIMITS.md](docs/KNOWN-LIMITS.md).
+- Not affiliated with Rockstar Games, Take-Two Interactive, the Vodka authors or the Kerosene authors. GTA VI is a trademark of Take-Two Interactive. This repository contains no game files.
 
 ## Controls
 
