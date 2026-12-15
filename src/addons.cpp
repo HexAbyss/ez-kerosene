@@ -764,7 +764,7 @@ int32_t KEROSENE_CALL api_menu_clear(void* ctx, KeroMenu menu) {
     return KEROSENE_OK;
 }
 
-// <mods>\Kerosene\addons\<id>\ (made if missing), UTF-8, with the closing backslash.
+// <mods>\EZKerosene\addons\<id>\ (made if missing), UTF-8, with the closing backslash.
 int32_t KEROSENE_CALL api_get_data_dir(void* ctx, char* out, uint32_t capacity) {
     Addon* a = byContext(ctx);
     if (!a) return KEROSENE_NOT_ACTIVE;
@@ -1213,7 +1213,7 @@ void rebuildLimits(ui::Menu& m) {
 
 void rebuildSettings(ui::Menu& m) {
     m.toggle("Addons Enabled", &g_cfg.enabled, "Master switch. Off: every addon is stopped and none is started.", [] { setMaster(); });
-    m.toggle("Save Addon Values", &g_cfg.saveValues, "Remember the values an addon asked to keep (in its folder under mods\\Kerosene\\addons), and give them back next time. Off: they start from the addon's own defaults.", [] { settingsm::save(); });
+    m.toggle("Save Addon Values", &g_cfg.saveValues, "Remember the values an addon asked to keep (in its folder under mods\\EZKerosene\\addons), and give them back next time. Off: they start from the addon's own defaults.", [] { settingsm::save(); });
     m.action("Rescan Addons", "Look for newly loaded addons now (otherwise Kerosene looks a few times after the game starts, then every 2 minutes).", [] {
         const size_t before = g_addons.size();
         instance::rescan();

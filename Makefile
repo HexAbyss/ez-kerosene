@@ -1,6 +1,6 @@
-# Kerosene - build Kerosene.asi on Linux (or macOS): the same Windows DLL build.bat makes, with clang-cl and lld-link.
+# Kerosene - build EZKerosene.asi on Linux (or macOS): the same Windows DLL build.bat makes, with clang-cl and lld-link.
 #
-#   make              build build-linux/Kerosene.asi
+#   make              build build-linux/EZKerosene.asi
 #   make LAB=1        a developer build with the lab in it (src/lab.cpp; build.bat lab). Never ship it.
 #   make clean        remove build-linux/ (only that: build/ is build.bat's, with ViceHook.dll and the release files)
 #   make check        build, then check the result the way release.bat does (no lab, the version marker)
@@ -11,12 +11,12 @@
 #   xwin --accept-license --arch x86_64 --manifest-version 16 splat --output ~/.xwin   (or .xwin in this folder)
 # --manifest-version 16 takes Visual Studio 2019's runtime (14.29) and SDK 10.0.22621. In December 2026 xwin (0.6.5 and
 # 0.7.0) stops on Visual Studio 2022's own list ("unable to find x86_64 headers for Win11SDK_10.0.26100"); try it
-# without the option once xwin handles that list again. Checked: clang 18 and that SDK build a Kerosene.asi with the
+# without the option once xwin handles that list again. Checked: clang 18 and that SDK build a EZKerosene.asi with the
 # same imports as build.bat's (no runtime DLL), the version info, no lab, the same bytes on every build.
 # Set XWIN to the folder if it's somewhere else (xwin splat's own layout, with or without the SDK version folder).
 #
 # It builds what build.bat builds, with the same switches: C++17, /O2, /EHsc, the static runtime (/MT: nothing to
-# install beside Kerosene.asi), /utf-8, /Brepro, no UNICODE, the version info from src/Kerosene.rc, linked against
+# install beside EZKerosene.asi), /utf-8, /Brepro, no UNICODE, the version info from src/EZKerosene.rc, linked against
 # ViceHook.lib (made from sdk/vicehook/ViceHook.def when the SDK has none). The result runs on Windows and under
 # Wine and Proton alike; release.bat (Windows) still makes the release zips.
 #
@@ -31,7 +31,7 @@ LLVM_LIB  ?= $(call find_tool,llvm-lib)
 XWIN      ?= $(firstword $(wildcard $(CURDIR)/.xwin $(HOME)/.xwin $(HOME)/.cache/xwin/splat))
 VICEHOOK_SDK ?= $(CURDIR)/sdk/vicehook
 OUT       := build-linux
-ASI       := $(OUT)/Kerosene.asi
+ASI       := $(OUT)/EZKerosene.asi
 
 # ---- The Microsoft headers and libraries (xwin splat's layout) ----------------------------------------------------
 # crt/include, crt/lib/x86_64, sdk/include[/<version>]/{ucrt,um,shared}, sdk/lib[/<version>]/{ucrt,um}/x86_64
@@ -77,7 +77,7 @@ STAMP := $(OUT)/obj/.flags-$(if $(LAB_FLAG),lab,release)
 all: $(ASI)
 	@echo
 	@echo "Built $(ASI)$(if $(LAB_FLAG), WITH THE DEVELOPER LAB (not for release))"
-	@echo "To play it: copy $(ASI), and the contents of data/ as a folder named Kerosene, into your mods folder"
+	@echo "To play it: copy $(ASI), and the contents of data/ as a folder named EZKerosene, into your mods folder"
 	@echo "next to ViceHook.dll (under Wine or Proton too). release.bat (Windows) makes the release zips."
 
 tools:
@@ -105,13 +105,13 @@ $(OUT)/ViceHook.lib: $(VICEHOOK_SDK)/ViceHook.def | $(OUT)/obj
 	@test -n "$(LLVM_LIB)" || { echo "llvm-lib not found: install llvm, or set LLVM_LIB."; exit 1; }
 	@"$(LLVM_LIB)" /nologo /machine:x64 /def:"$<" /out:"$@"
 
-# The version info (src/Kerosene.rc, from src/version.h), as build.bat's rc.exe step.
-$(OUT)/Kerosene.res: src/Kerosene.rc src/version.h | $(OUT)/obj
+# The version info (src/EZKerosene.rc, from src/version.h), as build.bat's rc.exe step.
+$(OUT)/EZKerosene.res: src/EZKerosene.rc src/version.h | $(OUT)/obj
 	@"$(LLVM_RC)" /nologo /I src /I "$(SDK_INC)/um" /I "$(SDK_INC)/shared" /I "$(CRT_INC)" /FO "$@" "$<"
 
-$(ASI): $(OBJS) $(OUT)/Kerosene.res $(VHLIB) | tools
-	@"$(LLD_LINK)" $(LDFLAGS) /out:"$@" $(OBJS) $(OUT)/Kerosene.res
-	@rm -f $(OUT)/Kerosene.lib $(OUT)/Kerosene.exp
+$(ASI): $(OBJS) $(OUT)/EZKerosene.res $(VHLIB) | tools
+	@"$(LLD_LINK)" $(LDFLAGS) /out:"$@" $(OBJS) $(OUT)/EZKerosene.res
+	@rm -f $(OUT)/EZKerosene.lib $(OUT)/EZKerosene.exp
 
 # release.bat's checks on the result: no developer lab (its screen capture and key presses), and the version marker
 # update.sh and update.bat read.

@@ -70,8 +70,9 @@ std::string toUtf8(const std::wstring& w);
 std::wstring toWide(const std::string& s);
 bool fileExists(const std::wstring& p);
 std::wstring moduleDir();                      // folder of Kerosene.asi (the mods folder)
-std::wstring dataDir();                        // <mods>\Kerosene\  (created on first use)
+std::wstring dataDir();                        // <mods>\EZKerosene\  (created on first use)
 std::vector<std::string> readLines(const std::wstring& path);
+std::wstring diskPath(const std::wstring& path);   // a path to open by name: the file itself, else its copy packed in the .asi, written to %TEMP%
 bool writeFile(const std::wstring& path, const std::string& text);
 // The same, by a short-lived thread (0.11.1): the game's frame doesn't wait for the disk (or antivirus). Until it is
 // on disk, readLines and fileExists already see the new text, and a writeFile of the same file replaces it.

@@ -201,10 +201,39 @@ std::wstring toWide(const std::string& s) {
 
 bool pendingText(const std::wstring& path, std::string* text);  // below: a writeFileSoon not on disk yet
 
+// Data files packed into the .asi (build.bat, build\data.rc): RCDATA resources named by their path under the data folder,
+// '/' separators, upper-case (the resource compiler upper-cases names). A file on disk always wins, so a translation or
+// list the user edits in mods\EZKerosene still takes over. Only in the MSVC build: the simulator and the Linux build read the disk.
+#if defined(_WIN32) && defined(_MSC_VER)
+bool dataRelative(const std::wstring& path, std::wstring* rel) {
+    const std::wstring dir = dataDir();
+    if (path.size() <= dir.size() || _wcsnicmp(path.c_str(), dir.c_str(), dir.size()) != 0) return false;
+    *rel = path.substr(dir.size());
+    return true;
+}
+bool embedded(const std::wstring& path, const char** data, DWORD* size) {
+    std::wstring name;
+    if (!dataRelative(path, &name)) return false;
+    for (wchar_t& c : name) c = c == L'\\' ? L'/' : towupper(c);
+    name = L'"' + name + L'"';  // rc keeps the quotes of a quoted resource name as part of the name
+    HRSRC r = FindResourceW(g_module, name.c_str(), MAKEINTRESOURCEW(10));  // 10 = RT_RCDATA (the macro is narrow without UNICODE)
+    HGLOBAL g = r ? LoadResource(g_module, r) : nullptr;
+    *data = g ? static_cast<const char*>(LockResource(g)) : nullptr;
+    *size = *data ? SizeofResource(g_module, r) : 0;
+    return *data != nullptr;
+}
+#else
+bool dataRelative(const std::wstring&, std::wstring*) { return false; }
+bool embedded(const std::wstring&, const char**, DWORD*) { return false; }
+#endif
+
 bool fileExists(const std::wstring& p) {
     if (pendingText(p, nullptr)) return true;
     DWORD a = GetFileAttributesW(p.c_str());
-    return a != INVALID_FILE_ATTRIBUTES && !(a & FILE_ATTRIBUTE_DIRECTORY);
+    if (a != INVALID_FILE_ATTRIBUTES) return !(a & FILE_ATTRIBUTE_DIRECTORY);
+    const char* d;
+    DWORD n;
+    return embedded(p, &d, &n);
 }
 
 std::wstring moduleDir() {
@@ -220,7 +249,7 @@ std::wstring moduleDir() {
 std::wstring dataDir() {
     static std::wstring dir;
     if (dir.empty()) {
-        dir = moduleDir() + L"Kerosene\\";
+        dir = moduleDir() + L"EZKerosene\\";
         // Before the Kerosene rename the folder was ViceVI: move it so settings, bookmarks and outfits carry over.
         const std::wstring old = moduleDir() + L"ViceVI";
         if (GetFileAttributesW(dir.c_str()) == INVALID_FILE_ATTRIBUTES && GetFileAttributesW(old.c_str()) != INVALID_FILE_ATTRIBUTES)
@@ -254,15 +283,22 @@ std::vector<std::string> readLines(const std::wstring& path) {
         addLines(lines, cur, pending.data(), pending.size(), true);
     } else {
         FILE* f = _wfopen(path.c_str(), L"rb");
-        if (!f) return lines;
-        char buf[4096];
-        size_t n;
-        bool first = true;
-        while ((n = fread(buf, 1, sizeof(buf), f)) > 0) {
-            addLines(lines, cur, buf, n, first);
-            first = false;
+        const char* packed;
+        DWORD packedSize;
+        if (!f && embedded(path, &packed, &packedSize)) {
+            addLines(lines, cur, packed, packedSize, true);
+        } else if (!f) {
+            return lines;
+        } else {
+            char buf[4096];
+            size_t n;
+            bool first = true;
+            while ((n = fread(buf, 1, sizeof(buf), f)) > 0) {
+                addLines(lines, cur, buf, n, first);
+                first = false;
+            }
+            fclose(f);
         }
-        fclose(f);
     }
     if (!cur.empty()) {
         if (cur.back() == '\r') cur.pop_back();
@@ -280,6 +316,28 @@ bool writeNow(const std::wstring& path, const std::string& text) {
     ok = fclose(f) == 0 && ok;
     if (!ok) { DeleteFileW(tmp.c_str()); return false; }
     return MoveFileExW(tmp.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING) != 0;
+}
+
+// A path ViceHook can open: `path` itself when it is on disk, else the packed copy written to %TEMP%\\EZKerosene-<version>
+// (pictures are the only data ViceHook reads by file name). Empty when there is neither.
+std::wstring diskPath(const std::wstring& path) {
+    DWORD a = GetFileAttributesW(path.c_str());
+    if (a != INVALID_FILE_ATTRIBUTES && !(a & FILE_ATTRIBUTE_DIRECTORY)) return path;
+    const char* data;
+    DWORD size;
+    std::wstring rel;
+    if (!embedded(path, &data, &size) || !dataRelative(path, &rel)) return L"";
+    wchar_t tmp[MAX_PATH];
+    const DWORD t = GetTempPathW(MAX_PATH, tmp);
+    if (t == 0 || t >= MAX_PATH) return L"";
+    std::wstring out = std::wstring(tmp, t) + L"EZKerosene-" + toWide(KEROSENE_VERSION_STRING) + L"\\";
+    CreateDirectoryW(out.c_str(), nullptr);
+    for (size_t i = 0; i < rel.size(); ++i)
+        if (rel[i] == L'\\') CreateDirectoryW((out + rel.substr(0, i)).c_str(), nullptr);
+    out += rel;
+    WIN32_FILE_ATTRIBUTE_DATA have;
+    if (GetFileAttributesExW(out.c_str(), GetFileExInfoStandard, &have) && have.nFileSizeLow == size && !have.nFileSizeHigh) return out;
+    return writeNow(out, std::string(data, size)) ? out : L"";
 }
 
 // ---- Writes off the game thread (0.11.1) ------------------------------------------------------------------------------

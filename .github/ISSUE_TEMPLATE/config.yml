@@ -1,1 +1,14 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Help with an install
+    url: https://github.com/HexAbyss/ez-kerosene/blob/main/SUPPORT.md
+    about: Steps to check before opening an issue
+  - name: Problem with Vodka itself
+    url: https://github.com/skuza-oss/vodka/issues
+    about: Launcher, crashes, performance and the shader cache
+  - name: Problem with a menu feature, also in Kerosene
+    url: https://github.com/ACDevkit/Kerosene/issues
+    about: Menu features come from the original project
+  - name: Security problem
+    url: https://github.com/HexAbyss/ez-kerosene/security/advisories/new
+    about: Please report it privately

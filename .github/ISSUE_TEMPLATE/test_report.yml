@@ -1,0 +1,54 @@
+name: Test report
+description: Share the result of running the checklist in docs/TESTING.md
+labels: ["testing"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing. The checklist is in [docs/TESTING.md](https://github.com/HexAbyss/ez-kerosene/blob/main/docs/TESTING.md).
+  - type: input
+    id: version
+    attributes:
+      label: EZ Kerosene version
+      placeholder: e.g. 0.12.1-alpha
+    validations:
+      required: true
+  - type: input
+    id: vodka
+    attributes:
+      label: Vodka version
+      placeholder: e.g. 0.7.5
+    validations:
+      required: true
+  - type: input
+    id: pc
+    attributes:
+      label: Windows, GPU and driver
+      placeholder: e.g. Windows 11, RTX 4070, driver 5xx.xx
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Overall result
+      options:
+        - Everything on the checklist worked
+        - Mostly worked, with some problems
+        - Did not work
+    validations:
+      required: true
+  - type: textarea
+    id: failed
+    attributes:
+      label: What failed or looked wrong
+      description: The checklist items that did not work, and what you did. Leave empty if nothing failed.
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: The tail of `mods\ViceHook.log`, or the lines with `i18n:` and `[Kerosene]` errors.
+      render: text
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else

@@ -30,6 +30,7 @@ tests/sim/sim
 # ---- Binaries: ship them as GitHub Releases, not in the repo ----------------------------------
 *.asi
 *.dll
+!third-party/vicehook/ViceHook.dll
 *.exe
 *.lib
 install/

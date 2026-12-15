@@ -1,18 +1,52 @@
-name: Bug Report
-description: Report a crash, broken feature, or launcher issue
+name: Bug report
+description: A crash, a menu that does not open, or something broken on Vodka
 labels: ["bug"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        EZ Kerosene is tested on Vodka only. Please check [Known limits](https://github.com/HexAbyss/ez-kerosene/blob/main/docs/KNOWN-LIMITS.md) and [Support](https://github.com/HexAbyss/ez-kerosene/blob/main/SUPPORT.md) first.
   - type: input
     id: version
     attributes:
-      label: Kerosene Version & Launcher
-      placeholder: e.g., 0.12.1-alpha on larp / Vodka / darner / VIctory
+      label: EZ Kerosene version
+      description: Shown in the start notification and in Settings > About.
+      placeholder: e.g. 0.12.1-alpha
+    validations:
+      required: true
+  - type: input
+    id: vodka
+    attributes:
+      label: Vodka version
+      description: From the Vodka launcher.
+      placeholder: e.g. 0.7.5
+    validations:
+      required: true
+  - type: input
+    id: pc
+    attributes:
+      label: Windows, GPU and driver
+      placeholder: e.g. Windows 11, RTX 4070, driver 5xx.xx
     validations:
       required: true
   - type: textarea
     id: description
     attributes:
       label: What happened?
-      placeholder: Describe the bug and how to reproduce it
+      description: What you did, what you expected and what you got. If the game crashed, say what you did just before.
     validations:
       required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: The end of `mods\ViceHook.log`, or the lines that mention an error. Also anything from the launcher's Console.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checked
+      options:
+        - label: Only ViceHook.dll and EZKerosene.asi are in mods, and Kerosene's own files are removed.
+        - label: It also happens after pressing Insert or restarting the game.
+        - label: This is not about online play or another emulator.

@@ -80,7 +80,7 @@ void load() {
               g_parts.size(), g_kits.size());
     if (g_slots.empty()) {
         g_missing = true;
-        util::notify("Kerosene\\vehicle_parts.txt is missing: copy Kerosene's whole data folder, not only Kerosene.asi "
+        util::notify("EZKerosene\\vehicle_parts.txt is missing: copy Kerosene's whole data folder, not only Kerosene.asi "
                      "(the Mod Shop can't name or group anything without it)");
     }
 }
@@ -633,7 +633,7 @@ void buildRoot(ui::Menu& m) {
         return;
     }
     if (g_missing)
-        m.info("vehicle_parts.txt is missing", "Copy Kerosene's whole data folder into mods\\Kerosene (not only Kerosene.asi): "
+        m.info("vehicle_parts.txt is missing", "Copy Kerosene's whole data folder into mods\\EZKerosene (not only EZKerosene.asi): "
                "without it the Mod Shop can't name or group the parts.");
     m.info(carName(), c.readable ? util::fmt(i18n::tr("%zu slots read from the game.").c_str(), c.slots.size())
                                  : i18n::tr("The parts list is read from the game: build 1.0.2.1 only."));

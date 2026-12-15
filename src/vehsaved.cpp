@@ -258,7 +258,7 @@ void buildPage(ui::Menu& m) {
     if (!n) m.info("No Saved Vehicles", "Sit in a vehicle and press Save Current Vehicle: everything on it is saved 1:1.");
     m.link("Rename a Slot...", g_rename, "Gives a saved vehicle a new name.")
         .link("Delete a Slot...", g_delete, "Empties a slot.")
-        .info("Slots Used", "Saved vehicles are kept between game sessions (Kerosene\\vehicles_saved.ini).",
+        .info("Slots Used", "Saved vehicles are kept between game sessions (EZKerosene\\vehicles_saved.ini).",
               [n] { return util::fmt("%d / %d", n, slots()); });
     if (slots() < kMaxSlots)
         m.action("Add More Slots", util::fmt(i18n::tr("10 more Saved Vehicle slots (%d now, up to %d).").c_str(), slots(), kMaxSlots), [] {

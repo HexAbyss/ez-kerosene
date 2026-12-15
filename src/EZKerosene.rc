@@ -1,8 +1,8 @@
-// Kerosene - the version info Windows shows for Kerosene.asi (Properties > Details), built in by build.bat (0.12.0).
+// Kerosene - the version info Windows shows for EZKerosene.asi (Properties > Details), built in by build.bat (0.12.0).
 //
 // A DLL with no publisher, product or version is one of the signals antivirus engines weigh against a file, so every
 // release names what it is. The numbers and the version text come from version.h, so a version bump updates this
-// too; release.bat refuses a Kerosene.asi whose version info doesn't match version.h. Plain ASCII only (the resource
+// too; release.bat refuses a EZKerosene.asi whose version info doesn't match version.h. Plain ASCII only (the resource
 // compiler reads it in the system's code page).
 #include <winver.h>
 #include "version.h"
@@ -21,14 +21,14 @@ BEGIN
         BLOCK "040904B0"
         BEGIN
             VALUE "CompanyName",      "ACDevkit and the Kerosene contributors"
-            VALUE "FileDescription",  "Kerosene, a story-mode mod menu for ViceHook"
+            VALUE "FileDescription",  "EZ Kerosene, a story-mode mod menu for ViceHook"
             VALUE "FileVersion",      KEROSENE_VERSION_STRING
-            VALUE "InternalName",     "Kerosene"
+            VALUE "InternalName",     "EZKerosene"
             VALUE "LegalCopyright",   "Copyright (c) 2026 ACDevkit and the Kerosene contributors. MIT License."
-            VALUE "OriginalFilename", "Kerosene.asi"
-            VALUE "ProductName",      "Kerosene"
+            VALUE "OriginalFilename", "EZKerosene.asi"
+            VALUE "ProductName",      "EZ Kerosene"
             VALUE "ProductVersion",   KEROSENE_VERSION_STRING
-            VALUE "Comments",         "Open source: https://github.com/ACDevkit/Kerosene (https://kerosene.gg)"
+            VALUE "Comments",         "Open source: https://github.com/HexAbyss/EZ-Kerosene, from ACDevkit/Kerosene"
         END
     END
     BLOCK "VarFileInfo"

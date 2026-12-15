@@ -35,7 +35,7 @@ enum class Run { Idle, Busy, Done };
 std::atomic<int> g_run{int(Run::Idle)};
 char g_tag[64] = {};        // the latest release's tag (the thread writes it before g_run turns Done)
 char g_from[48] = {};       // which server answered
-bool g_enabled = true;
+bool g_enabled = false;
 bool g_told = false;        // the notification, once a start
 bool g_read = false;        // this check's answer has been read (tick)
 double g_startAt = -1.0;
