@@ -122,12 +122,12 @@ if defined LAB_FLAG (
 )
 echo.
 rem build\dist is what goes into Vodka's mods folder: the .asi (data packed inside) and, if VICEHOOK_DLL is set, ViceHook.dll.
-if not defined LAB_FLAG (
-  rmdir /s /q build\dist\EZKerosene 2>nul
-  if defined VICEHOOK_DLL if exist "%VICEHOOK_DLL%" copy /y "%VICEHOOK_DLL%" build\dist\ViceHook.dll >nul
-  echo Files for Vodka's mods folder: build\dist
-  if not exist build\dist\ViceHook.dll echo ViceHook.dll is not there: set VICEHOOK_DLL to its path and build again, or copy it in.
-)
+rem ViceHook.dll: the copy in third-party\vicehook, or the one VICEHOOK_DLL points to.
+if not defined VICEHOOK_DLL set "VICEHOOK_DLL=%~dp0third-party\vicehook\ViceHook.dll"
+if not defined LAB_FLAG rmdir /s /q build\dist\EZKerosene 2>nul
+if not defined LAB_FLAG if exist "%VICEHOOK_DLL%" copy /y "%VICEHOOK_DLL%" build\dist\ViceHook.dll >nul
+if not defined LAB_FLAG if not exist build\dist\ViceHook.dll echo ViceHook.dll not found at %VICEHOOK_DLL%
+if not defined LAB_FLAG echo Files for Vodka's mods folder: build\dist
 goto done
 
 :fail
