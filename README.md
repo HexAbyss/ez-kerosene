@@ -1,3 +1,5 @@
+<p align="center"><img src="art/ez-kerosene-banner.png" alt="EZ Kerosene" width="720"></p>
+
 # EZ Kerosene
 
 An easy-install story-mode menu for GTA VI (Xbox Series build 1.0.2.1) on [Vodka](https://github.com/skuza-oss/vodka). Offline only.
@@ -139,6 +141,7 @@ Folding ViceHook into a single file is tracked in [#1](https://github.com/HexAby
 | [docs/DEVELOPING.md](docs/DEVELOPING.md) | How the code is organised and where data comes from |
 | [docs/TRANSLATING.md](docs/TRANSLATING.md) | Adding or fixing a language |
 | [docs/ADDONS.md](docs/ADDONS.md) | Writing an addon |
+| [docs/LISTING.md](docs/LISTING.md) | Text and links for the PortWatch listing |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute |
 | [SUPPORT.md](SUPPORT.md) | Where to ask for help |
 | [SECURITY.md](SECURITY.md) | Reporting a vulnerability |
