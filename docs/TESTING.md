@@ -17,7 +17,7 @@ Write these down. A report without them is hard to act on.
 
 1. Close the game. Back up your `mods` folder if it has anything else in it.
 2. Remove Kerosene if you have it: `xinput1_4.dll`, `Kerosene.asi` and the `Kerosene` folder.
-3. Download `ViceHook.dll` and `EZKerosene.asi` from the [latest release](https://github.com/HexAbyss/ez-kerosene/releases/latest) and put both in the `mods` folder next to `vodka.exe`. Nothing else is needed. The `EZKerosene` folder appears by itself.
+3. Download `EZKerosene.zip` from the [latest release](https://github.com/HexAbyss/ez-kerosene/releases/latest) and extract it into the `mods` folder next to `vodka.exe`. Nothing else is needed. The `EZKerosene` folder appears by itself.
 4. Start the game from the Vodka launcher.
 
 Pipelines may compile again the first time you start with mods on, because Vodka counts the mods setting as part of its configuration. That is Vodka's cache, not a fault of the menu.

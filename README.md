@@ -6,8 +6,8 @@ Two files, one folder, one key. No installer, no command prompt, no long steps.
 
 ## Quick install
 
-1. Download `ViceHook.dll` and `EZKerosene.asi` from the [latest release](https://github.com/HexAbyss/ez-kerosene/releases/latest).
-2. Put both in Vodka's `mods` folder. In the Vodka launcher, **Mods > Open folder** opens it.
+1. Download [EZKerosene.zip](https://github.com/HexAbyss/ez-kerosene/releases/latest/download/EZKerosene.zip).
+2. Extract it into Vodka's `mods` folder. In the Vodka launcher, **Mods > Open folder** opens it.
 3. Start the game and press **F4**.
 
 That is the whole install. Changed something later? Press **Insert** in game to reload the menu. You do not have to restart the game.
@@ -33,12 +33,13 @@ That is the whole install. Changed something later? Press **Insert** in game to 
 ## Install in detail
 
 1. Close the game.
-2. Get `ViceHook.dll` and `EZKerosene.asi` from the [latest release](https://github.com/HexAbyss/ez-kerosene/releases/latest) (or build them, see [Build](#build)) and copy both into the `mods` folder next to `vodka.exe`. In the Vodka launcher, **Mods > Open folder** opens it.
+2. Download `EZKerosene.zip` from the [latest release](https://github.com/HexAbyss/ez-kerosene/releases/latest) (or build it, see [Build](#build)) and extract it into the `mods` folder next to `vodka.exe`. In the Vodka launcher, **Mods > Open folder** opens it. The files sit at the top of the zip, so extract straight into `mods`, not into a new folder.
 3. Start the game from the Vodka launcher and press **F4**.
 
 ```
 mods\ViceHook.dll
-mods\EZKerosene.asi      the menu, with its translations, Mod Shop data and pictures packed inside
+mods\EZKerosene.asi            the menu, with its translations, Mod Shop data and pictures packed inside
+mods\EZKerosene-licenses.txt   the licences, safe to delete
 ```
 
 Vodka loads every `.dll` and `.asi` in `mods` by itself and leaves the `.asi` files to `ViceHook.dll`, so there is no `xinput1_4.dll`. This needs a Vodka version with the native mods folder (0.4.12 or later). If something fails to load, check **Console** in the Vodka launcher.
@@ -47,7 +48,7 @@ The menu creates `mods\EZKerosene\` by itself for your settings, bookmarks and s
 
 If Kerosene is installed too, remove its `xinput1_4.dll`, `Kerosene.asi` and `Kerosene` folder first. Two copies fight over the same hook.
 
-To uninstall, delete `ViceHook.dll` and `EZKerosene.asi` from `mods`, and the `EZKerosene` folder too if you want to remove your settings.
+To uninstall, delete `ViceHook.dll`, `EZKerosene.asi` and `EZKerosene-licenses.txt` from `mods`, and the `EZKerosene` folder too if you want to remove your settings.
 
 ## Reloading the menu
 
@@ -123,7 +124,7 @@ build.bat
 package.bat
 ```
 
-`build.bat` fills `build\dist` with everything the `mods` folder needs: `EZKerosene.asi` (with `data\` packed inside) and `ViceHook.dll`. Copy those two files to `mods`. `package.bat` zips them into `dist\`.
+`build.bat` fills `build\dist` with everything the `mods` folder needs: `EZKerosene.asi` (with `data\` packed inside) and `ViceHook.dll`. Copy those two files to `mods`. `package.bat` zips them into `dist\EZKerosene.zip`, the file the release ships.
 
 `ViceHook.dll` is a prebuilt copy kept in [third-party/vicehook](third-party/vicehook) (MIT, with its licence and checksum), so nothing has to be downloaded. To use another build, set `VICEHOOK_DLL` to its path first. On Linux, `make` builds with clang-cl as upstream does.
 
