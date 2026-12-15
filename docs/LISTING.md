@@ -70,4 +70,17 @@ The banner keeps the logo and text in the center, because the hub crops the top,
 
 ## Gallery
 
-Up to 8 images, 16:9 (1280×720 or 1920×1080), one link per line. Use real screenshots of the menu running in the game on Vodka. Put them in `art/gallery/` and link them from `raw.githubusercontent.com`, or drag them into a GitHub issue and use the `github.com/user-attachments/assets/...` link it gives you.
+Eight in-game screenshots of the menu running on Vodka, 1920×1080, in `art/gallery/`. Paste this, one link per line:
+
+```
+https://raw.githubusercontent.com/HexAbyss/ez-kerosene/main/art/gallery/01-main-menu.jpg
+https://raw.githubusercontent.com/HexAbyss/ez-kerosene/main/art/gallery/02-player.jpg
+https://raw.githubusercontent.com/HexAbyss/ez-kerosene/main/art/gallery/03-vehicle.jpg
+https://raw.githubusercontent.com/HexAbyss/ez-kerosene/main/art/gallery/04-npc-inspector.jpg
+https://raw.githubusercontent.com/HexAbyss/ez-kerosene/main/art/gallery/05-visuals.jpg
+https://raw.githubusercontent.com/HexAbyss/ez-kerosene/main/art/gallery/06-spooner.jpg
+https://raw.githubusercontent.com/HexAbyss/ez-kerosene/main/art/gallery/07-sandbox.jpg
+https://raw.githubusercontent.com/HexAbyss/ez-kerosene/main/art/gallery/08-settings.jpg
+```
+
+The hub takes up to 8 images, 16:9.
