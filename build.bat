@@ -97,22 +97,33 @@ if errorlevel 1 (
   if errorlevel 1 goto fail
   set "RES=build\EZKerosene.res"
 )
+rem The finished files go to build\dist (what Vodka's mods folder gets). A lab build goes beside it, never into dist.
+set "OUTASI=build\dist\EZKerosene.asi"
+if defined LAB_FLAG set "OUTASI=build\EZKerosene-lab.asi"
+if not exist build\dist mkdir build\dist
 if defined LAB_FLAG (echo Building EZKerosene.asi WITH THE DEVELOPER LAB ^(not for release^)...) else echo Building EZKerosene.asi...
 rem /Brepro: the same source always builds the same EZKerosene.asi, byte for byte (no time stamps), so a build checked
 rem (or sent to an antivirus vendor) before a release is the very file the release ships.
-cl /nologo /std:c++17 /O2 /EHsc /MT /LD /utf-8 /W3 /Brepro /D_CRT_SECURE_NO_WARNINGS %LAB_FLAG% /I"%VICEHOOK_SDK%\inc" /Isrc /Fobuild\ src\*.cpp %RES% /link /Brepro /LIBPATH:"%VHLIBDIR%" ViceHook.lib user32.lib gdi32.lib /OUT:build\EZKerosene.asi
+cl /nologo /std:c++17 /O2 /EHsc /MT /LD /utf-8 /W3 /Brepro /D_CRT_SECURE_NO_WARNINGS %LAB_FLAG% /I"%VICEHOOK_SDK%\inc" /Isrc /Fobuild\ src\*.cpp %RES% /link /Brepro /LIBPATH:"%VHLIBDIR%" ViceHook.lib user32.lib gdi32.lib /OUT:%OUTASI%
 if errorlevel 1 goto fail
 
 echo.
 if defined LAB_FLAG (
-  echo Built build\EZKerosene.asi with the developer lab ^(mods\EZKerosene\lab.run^). Don't share this build:
+  echo Built %OUTASI% with the developer lab ^(mods\EZKerosene\lab.run^). Don't share this build:
   echo release.bat builds the release without it.
 ) else (
-  echo Built build\EZKerosene.asi
+  echo Built %OUTASI%
 )
 echo.
-echo To play it: copy build\EZKerosene.asi, and the contents of data\ as a folder named EZKerosene,
-echo into your mods folder next to ViceHook.dll. package.bat makes the zip.
+rem build\dist is what goes into Vodka's mods folder: the .asi, the data folder and, if VICEHOOK_DLL is set, ViceHook.dll.
+if not defined LAB_FLAG (
+  rmdir /s /q build\dist\EZKerosene 2>nul
+  mkdir build\dist\EZKerosene
+  xcopy /e /i /q /y data build\dist\EZKerosene >nul
+  if defined VICEHOOK_DLL if exist "%VICEHOOK_DLL%" copy /y "%VICEHOOK_DLL%" build\dist\ViceHook.dll >nul
+  echo Files for Vodka's mods folder: build\dist
+  if not exist build\dist\ViceHook.dll echo ViceHook.dll is not there: set VICEHOOK_DLL to its path and build again, or copy it in.
+)
 goto done
 
 :fail
