@@ -110,8 +110,12 @@ if not exist build\dist mkdir build\dist
 if defined LAB_FLAG (echo Building EZKerosene.asi WITH THE DEVELOPER LAB ^(not for release^)...) else echo Building EZKerosene.asi...
 rem /Brepro: the same source always builds the same EZKerosene.asi, byte for byte (no time stamps), so a build checked
 rem (or sent to an antivirus vendor) before a release is the very file the release ships.
-cl /nologo /std:c++17 /O2 /EHsc /MT /LD /utf-8 /W3 /Brepro /D_CRT_SECURE_NO_WARNINGS %LAB_FLAG% /I"%VICEHOOK_SDK%\inc" /Isrc /Fobuild\ src\*.cpp %RES% /link /Brepro /LIBPATH:"%VHLIBDIR%" ViceHook.lib user32.lib gdi32.lib /OUT:%OUTASI%
-if errorlevel 1 goto fail
+
+cl /nologo /std:c++17 /O2 /EHsc /MT /LD /utf-8 /W3 /Brepro /D_CRT_SECURE_NO_WARNINGS %LAB_FLAG% /I"%VICEHOOK_SDK%\inc" /Isrc /Fobuild\ src\*.cpp %RES% /link /Brepro /LIBPATH:"%VHLIBDIR%" ViceHook.lib user32.lib gdi32.lib /OUT:%OUTASI% > build\cl.log 2>&1
+set "CL_ERR=%errorlevel%"
+rem The compiler's output is kept in build\cl.log (what failed, for a report), and shown here as before.
+type build\cl.log
+if not "%CL_ERR%"=="0" goto fail
 
 echo.
 if defined LAB_FLAG (
