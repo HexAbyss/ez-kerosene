@@ -143,6 +143,7 @@ Folding ViceHook into a single file is tracked in [#1](https://github.com/HexAby
 | [docs/TRANSLATING.md](docs/TRANSLATING.md) | Adding or fixing a language |
 | [docs/ADDONS.md](docs/ADDONS.md) | Writing an addon |
 | [docs/LISTING.md](docs/LISTING.md) | Text and links for the PortWatch listing |
+| [docs/UPSTREAM.md](docs/UPSTREAM.md) | How a new Kerosene release is merged in |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute |
 | [SUPPORT.md](SUPPORT.md) | Where to ask for help |
 | [SECURITY.md](SECURITY.md) | Reporting a vulnerability |
