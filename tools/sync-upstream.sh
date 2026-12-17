@@ -22,7 +22,7 @@ fi
 # 1. Conflicts that always come back, and how this fork settles them.
 conflicted() { git diff --name-only --diff-filter=U; }
 for f in $(conflicted | grep '^src/' || true); do git checkout --theirs -- "$f"; done   # upstream's code; step 2 puts our changes back
-for f in README.md SECURITY.md SUPPORT.md CONTRIBUTING.md CODE_OF_CONDUCT.md; do
+for f in README.md SECURITY.md SUPPORT.md CONTRIBUTING.md CODE_OF_CONDUCT.md .github/ISSUE_TEMPLATE/bug_report.yml .github/ISSUE_TEMPLATE/config.yml .github/ISSUE_TEMPLATE/feature_request.yml; do
     conflicted | grep -qx "$f" && git checkout --ours -- "$f" || true
 done
 # the installers and the updater are gone from this fork
