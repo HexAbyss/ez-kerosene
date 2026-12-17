@@ -9,6 +9,7 @@ body:
   - type: input
     id: version
     attributes:
+<<<<<<< HEAD
       label: EZ Kerosene version
       description: Shown in the start notification and in Settings > About.
       placeholder: e.g. 0.12.1-alpha
@@ -27,6 +28,10 @@ body:
     attributes:
       label: Windows, GPU and driver
       placeholder: e.g. Windows 11, RTX 4070, driver 5xx.xx
+=======
+      label: Kerosene Version & Launcher
+      placeholder: e.g., 0.13.1-alpha on larp / Vodka / vodka-rdna / larp-more-better / SHADDER / darner / VIctory
+>>>>>>> upstream/main
     validations:
       required: true
   - type: textarea
